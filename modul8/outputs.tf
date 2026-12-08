@@ -1,14 +1,14 @@
 output "resource_group_name" {
-  description = "Navnet på ressursgruppen som ble opprettet"
+  description = "Navnet på ressursgruppen."
   value       = azurerm_resource_group.main.name
 }
 
-output "name_prefix" {
-  description = "Navneprefikset alle ressursene dine deler"
-  value       = local.name_prefix
+output "subnet_id" {
+  description = "ID-en til subnettet, hentet ut av nettverksmodulen."
+  value       = module.network.subnet_id
 }
 
-output "subnet_id" {
-  description = "ID til subnettet, hentet fra nettverksmodulen"
-  value       = module.network.subnet_id
+output "vnet_name" {
+  description = "Navnet på det virtuelle nettverket."
+  value       = module.network.vnet_name
 }
