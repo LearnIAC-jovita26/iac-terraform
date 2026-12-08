@@ -1,31 +1,25 @@
-variable "student_id" {
-  description = "Din unike student-ID. Brukes som prefiks i alle ressursnavn."
+variable "kortnavn" {
+  description = "Ditt unike kortnavn. Brukes som prefiks i ALLE ressursnavn."
   type        = string
 
   validation {
-    condition     = can(regex("^[a-z0-9]{3,8}$", var.student_id))
-    error_message = "student_id må være 3-8 tegn og kun inneholde små bokstaver og tall."
+    condition     = can(regex("^[a-z0-9]{3,8}$", var.kortnavn))
+    error_message = "kortnavn må være 3–8 tegn, kun små bokstaver og tall."
   }
 }
 
 variable "project" {
-  description = "Kort prosjektnavn brukt i ressursnavn"
+  description = "Prosjektnavn med miljø: \"iac-dev\" i dev.tfvars, \"iac-prod\" i prod.tfvars."
   type        = string
-  default     = "iac"
-
-  validation {
-    condition     = length(var.project) <= 10
-    error_message = "Prosjektnavnet kan ikke være lengre enn 10 tegn."
-  }
 }
 
 variable "location" {
-  description = "Azure-region for ressursene. Må være en av de tillatte regionene i vår tenant."
+  description = "Azure-region. Bruk samme region som backenden."
   type        = string
   default     = "norwayeast"
 
   validation {
-    condition     = contains(["northeurope", "uksouth", "westeurope", "norwayeast", "norwaywest"], var.location)
-    error_message = "location må være en av: northeurope, uksouth, westeurope, norwayeast, norwaywest."
+    condition     = contains(["norwayeast", "westeurope", "northeurope", "uksouth"], var.location)
+    error_message = "Regionen må være én av: norwayeast, westeurope, northeurope, uksouth (Azure Policy i fagets tenant)."
   }
 }
