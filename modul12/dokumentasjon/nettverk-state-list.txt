@@ -1,0 +1,6 @@
+azurerm_resource_group.main
+module.network.azurerm_network_security_group.this
+module.network.azurerm_subnet.data
+module.network.azurerm_subnet.this
+module.network.azurerm_subnet_network_security_group_association.this
+module.network.azurerm_virtual_network.this
