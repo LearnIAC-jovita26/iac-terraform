@@ -1,0 +1,4 @@
+data.terraform_remote_state.nettverk
+azurerm_resource_group.lagring
+azurerm_storage_account.bestillinger
+azurerm_storage_container.bestillinger
